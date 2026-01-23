@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">eval</string>
+    <string name="welcome_text">Bienvenue sur une méga appli de recette de cuisine incroyable</string>
+    <string name="category_text">Ceci est l\'écran qui liste les recettes de la catégorie %s</string>
+</resources>

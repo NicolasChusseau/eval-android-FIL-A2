@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">eval</string>
+    <string name="welcome_text">Welcome to an incredible mega recipe app</string>
+    <string name="category_text">This is the screen that list the recipes for category %s</string>
 </resources>
