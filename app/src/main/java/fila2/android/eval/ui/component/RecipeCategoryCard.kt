@@ -11,16 +11,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import fila2.android.eval.R
 import fila2.android.eval.domain.model.RecipeCategory
 
 @Composable
 fun RecipeCategoryCard(
-    modifier: Modifier = Modifier,
     recipeCategory: RecipeCategory,
-    onClick: (recipeCategory: RecipeCategory) -> Unit
+    onClick: (recipeCategory: RecipeCategory) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
@@ -31,7 +33,7 @@ fun RecipeCategoryCard(
     ) {
         AsyncImage(
             model = recipeCategory.imageUrl,
-            contentDescription = "Image représantant la catégorie ${recipeCategory.name}", // TODO : mettre dans strings.xml
+            contentDescription = stringResource(R.string.image_description, recipeCategory.name),
         )
         Text(
             modifier = Modifier.fillMaxWidth(),

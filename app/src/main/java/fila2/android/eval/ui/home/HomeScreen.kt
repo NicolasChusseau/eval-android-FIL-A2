@@ -26,10 +26,10 @@ import fila2.android.eval.ui.component.RecipeCategoryCard
 
 @Composable
 fun HomeScreen(
-    modifier: Modifier = Modifier,
     state: HomeState,
-    onEvent: (HomeUIEvent) -> Unit = {},
-    onRecipeCategoryClicked: (category: RecipeCategory) -> Unit
+    onRecipeCategoryClicked: (category: RecipeCategory) -> Unit,
+    modifier: Modifier = Modifier,
+    onEvent: (HomeUIEvent) -> Unit = {}
 ) {
 
     LaunchedEffect(true) {

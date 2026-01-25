@@ -11,6 +11,6 @@ interface RecipeRepository {
 
     suspend fun findRecipes(category: String): Flow<Result<List<Recipe>>>
 
-    suspend fun findRecipeDetail(id: Int): Flow<Result<List<RecipeDetails>>>
+    suspend fun findRecipeDetail(id: Int): Flow<Result<RecipeDetails>>
 
 }

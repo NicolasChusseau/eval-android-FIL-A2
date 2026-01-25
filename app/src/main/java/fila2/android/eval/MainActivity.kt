@@ -17,7 +17,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import fila2.android.eval.ui.home.HomeScreen
 import fila2.android.eval.ui.home.HomeViewModel
-import fila2.android.eval.ui.recipe_details.RecipeDetailScreen
+import fila2.android.eval.ui.recipe_details.RecipeDetailsScreen
+import fila2.android.eval.ui.recipe_details.RecipeDetailsViewModel
 import fila2.android.eval.ui.recipe_list.RecipeListScreen
 import fila2.android.eval.ui.recipe_list.RecipeListViewModel
 
@@ -62,21 +63,31 @@ class MainActivity : ComponentActivity() {
                             onEvent = recipeListViewModel::onEvent,
                             state = state,
                             onRecipeClicked = { recipe ->
-                                navController.navigate("RecipeDetail/${recipe.id}")
+                                navController.navigate("RecipeDetails/${recipe.id}")
+                            },
+                            onBackArrowClicked = {
+                                navController.popBackStack()
                             }
                         )
                     }
                     composable(
-                        route = "RecipeDetail/{id}",
+                        route = "RecipeDetails/{id}",
                         arguments = listOf(navArgument("id") {
                             type = NavType.IntType
                         })
                     ) { navBackStackEntry ->
                         val id = navBackStackEntry.arguments?.getInt("id") ?: 0
+                        val recipeDetailViewModel: RecipeDetailsViewModel = viewModel()
+                        val state by recipeDetailViewModel.state.collectAsStateWithLifecycle()
 
-                        RecipeDetailScreen(
-                            modifier = Modifier.padding(paddingValues),
-                            id = id
+                        RecipeDetailsScreen(
+                            id = id,
+                            onBackArrowClicked = {
+                                navController.popBackStack()
+                            },
+                            onEvent = recipeDetailViewModel::onEvent,
+                            state = state,
+                            modifier = Modifier.padding(paddingValues)
                         )
                     }
                 }

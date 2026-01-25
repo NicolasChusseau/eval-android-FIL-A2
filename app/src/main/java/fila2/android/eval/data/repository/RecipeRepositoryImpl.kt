@@ -29,7 +29,10 @@ class RecipeRepositoryImpl(
         emit(Result.failure(e))
     }
 
-    override suspend fun findRecipeDetail(id: Int): Flow<Result<List<RecipeDetails>>> = flow {
-        TODO("Not yet implemented")
+    override suspend fun findRecipeDetail(id: Int): Flow<Result<RecipeDetails>> = flow {
+        val response = apiService.findRecipeDetails(id)
+        emit(Result.success(response.toDomain()))
+    }.catch { e ->
+        emit(Result.failure(e))
     }
 }

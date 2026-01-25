@@ -38,6 +38,7 @@ fun RecipeListScreen(
     category: String,
     state: RecipeListState,
     onRecipeClicked: (recipe: Recipe) -> Unit,
+    onBackArrowClicked: () -> Unit,
     modifier: Modifier = Modifier,
     onEvent: (RecipeListUiEvent) -> Unit = {}
 ) {
@@ -57,13 +58,12 @@ fun RecipeListScreen(
         ) {
             IconButton(
                 onClick = {
-                    // TODO faire le retour arrière
-                    println("omg")
+                    onBackArrowClicked.invoke()
                 },
             ) {
                 Icon(
                     imageVector = ImageVector.vectorResource(R.drawable.baseline_arrow_back_ios_new_24),
-                    contentDescription = "Retour arrière" //TODO : mettre dans strings.xml
+                    contentDescription = stringResource(R.string.back_stack_content_description)
                 )
             }
             Text(
@@ -83,7 +83,7 @@ fun RecipeListScreen(
                 ) {
                     Icon(
                         imageVector = ImageVector.vectorResource(R.drawable.outline_sort_by_alpha_24),
-                        contentDescription = "Retour arrière" //TODO : mettre dans strings.xml
+                        contentDescription = stringResource(R.string.alphabetic_sort)
                     )
                     Icon(
                         imageVector =
@@ -91,7 +91,9 @@ fun RecipeListScreen(
                                 R.drawable.baseline_arrow_downward_24
                             )
                             else ImageVector.vectorResource(R.drawable.outline_arrow_upward_24),
-                        contentDescription = "flecehe" //TODO : mettre dans strings.xml
+                        contentDescription = if (RecipeDisplayType.ALPHABETIC == state.displayType) stringResource(
+                            R.string.descending_order
+                        ) else stringResource(R.string.ascending_order)
                     )
                 }
             }
@@ -113,7 +115,7 @@ fun RecipeListScreen(
                 ) {
                     Icon(
                         imageVector = ImageVector.vectorResource(R.drawable.baseline_clear_24),
-                        contentDescription = "Clear search term"
+                        contentDescription = stringResource(R.string.clear_search_term)
                     )
                 }
             }
@@ -147,6 +149,7 @@ fun RecipeListScreenPreview() {
     RecipeListScreen(
         category = "Category",
         state = RecipeListState(),
-        onRecipeClicked = {}
+        onRecipeClicked = {},
+        onBackArrowClicked = {}
     )
 }

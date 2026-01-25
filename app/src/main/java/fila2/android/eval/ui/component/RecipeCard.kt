@@ -14,9 +14,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import fila2.android.eval.R
 import fila2.android.eval.domain.model.Recipe
 
 @Composable
@@ -37,7 +39,7 @@ fun RecipeCard(
     ) {
         AsyncImage(
             model = recipe.imageUrl,
-            contentDescription = "Image représantant la recette de ${recipe.name}", // TODO : mettre dans strings.xml
+            contentDescription = stringResource(R.string.image_description, recipe.name),
         )
         Text(
             modifier = Modifier.fillMaxWidth(),

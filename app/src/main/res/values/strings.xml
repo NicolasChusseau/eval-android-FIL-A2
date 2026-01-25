@@ -2,4 +2,17 @@
     <string name="app_name">eval</string>
     <string name="welcome_text">Welcome to an incredible mega recipe app</string>
     <string name="category_text">This is the screen that list the recipes for category %s</string>
+    <string name="back_stack_content_description">Go back</string>
+    <string name="alphabetic_sort">Alphabetic sort</string>
+    <string name="descending_order">descending order</string>
+    <string name="ascending_order">ascending order</string>
+    <string name="clear_search_term">Clear search term</string>
+    <string name="image_description">Image of %s</string>
+    <string name="recipe_text">Recipe details</string>
+    <string name="of">%1$s of </string>
+    <string name="ingrdient_header_text">"To do this recipe, you will need : "</string>
+    <string name="dash" translatable="false">"- "</string>
+    <string name="instructions_header">How to do it ??</string>
+    <string name="name">Name : %1$s</string>
+    <string name="from">From : %1$s</string>
 </resources>
