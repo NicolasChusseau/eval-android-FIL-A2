@@ -49,7 +49,7 @@ class RecipeListViewModel(
                             )
                         }
                     },
-                    onFailure = { _ -> // TODO : faire une meilleur gestion d'erreur
+                    onFailure = { _ ->
                         _state.update { state ->
                             state.copy(
                                 recipes = emptyList(),

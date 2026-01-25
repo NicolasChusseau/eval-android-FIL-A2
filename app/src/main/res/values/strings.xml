@@ -15,4 +15,6 @@
     <string name="instructions_header">How to do it ??</string>
     <string name="name">Name : %1$s</string>
     <string name="from">From : %1$s</string>
+    <string name="show_yt_demonstration">See demonstration on Youtube</string>
+    <string name="see_source">See recipe source</string>
 </resources>

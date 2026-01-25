@@ -9,10 +9,12 @@
     <string name="ascending_order">Tri croissant</string>
     <string name="clear_search_term">Effacer le terme de recherche</string>
     <string name="image_description">Image de %s</string>
-    <string name="recipe_text">Détails du plat</string>
+    <string name="recipe_text">Détails du bon manger</string>
     <string name="of">"%1$s de "</string>
     <string name="ingrdient_header_text">"Pour faire ce plat, vous avez besoin de : "</string>
     <string name="instructions_header">Comment qu\'on fait ??</string>
     <string name="name">Nom : %1$s</string>
     <string name="from">Origine : %1$s</string>
+    <string name="show_yt_demonstration">Voir une démonstration sur YouTube</string>
+    <string name="see_source">Voir la source de la recette</string>
 </resources>

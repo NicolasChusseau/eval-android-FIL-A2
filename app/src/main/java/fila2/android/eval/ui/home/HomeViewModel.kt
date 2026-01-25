@@ -40,7 +40,7 @@ class HomeViewModel(
                             state.copy(categories = categories, isLoading = false)
                         }
                     },
-                    onFailure = { _ -> // TODO : faire une meilleur gestion d'erreur
+                    onFailure = { _ ->
                         _state.update { state ->
                             state.copy(categories = emptyList(), isLoading = false)
                         }

@@ -67,7 +67,7 @@ fun RecipeDetailsResponse.toDomain(): RecipeDetails {
         instructions = meal.strInstructions,
         imageUrl = meal.strMealThumb,
         ingredients = ingredients,
-        sourceUrl = meal.strSource,
-        youtubeUrl = meal.strYoutube
+        sourceUrl = meal.strSource?.takeIf { it.isNotBlank() },
+        youtubeUrl = meal.strYoutube?.takeIf { it.isNotBlank() }
     )
 }

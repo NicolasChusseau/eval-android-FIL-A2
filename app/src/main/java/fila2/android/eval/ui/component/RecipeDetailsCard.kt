@@ -1,6 +1,6 @@
 package fila2.android.eval.ui.component
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,37 +25,65 @@ fun RecipeDetailsCard(
     modifier: Modifier = Modifier
 ) {
 
-    if (recipeDetails == null) {
-        return
-    }
+    if (recipeDetails == null) return
 
-    Column(
+    LazyColumn(
         modifier = modifier
             .fillMaxSize()
             .padding(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(stringResource(R.string.name, recipeDetails.name))
-        Text(stringResource(R.string.from, recipeDetails.area))
-        AsyncImage(
-            model = recipeDetails.imageUrl,
-            contentDescription = stringResource(R.string.image_description, recipeDetails.name),
-            modifier = Modifier.align(Alignment.CenterHorizontally)
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(text = stringResource(R.string.ingrdient_header_text))
-        Card(modifier = Modifier.fillMaxWidth()) {
-            LazyColumn(modifier = Modifier.padding(8.dp)) {
-                items(recipeDetails.ingredients) { ingredient ->
-                    IngredientCard(ingredient, modifier = Modifier.padding(2.dp))
+
+        item {
+            Text(stringResource(R.string.name, recipeDetails.name))
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(stringResource(R.string.from, recipeDetails.area))
+            Spacer(modifier = Modifier.height(8.dp))
+            Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                AsyncImage(
+                    model = recipeDetails.imageUrl,
+                    contentDescription = stringResource(
+                        R.string.image_description,
+                        recipeDetails.name
+                    )
+                )
+            }
+        }
+
+        item {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(text = stringResource(R.string.ingrdient_header_text))
+
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(8.dp)) {
+                    recipeDetails.ingredients.forEach { ingredient ->
+                        IngredientCard(
+                            ingredient,
+                            modifier = Modifier.padding(2.dp)
+                        )
+                    }
                 }
             }
         }
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(stringResource(R.string.instructions_header))
-        Card {
-            Text(text = recipeDetails.instructions, modifier = Modifier.padding(8.dp))
+
+        item {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(stringResource(R.string.instructions_header))
+
+            Card {
+                Text(
+                    text = recipeDetails.instructions,
+                    modifier = Modifier.padding(8.dp)
+                )
+            }
+        }
+
+        item {
+            Spacer(modifier = Modifier.height(8.dp))
+            LinkComponent(stringResource(R.string.see_source), recipeDetails.sourceUrl)
+            LinkComponent(stringResource(R.string.show_yt_demonstration), recipeDetails.youtubeUrl)
         }
     }
-
 }
